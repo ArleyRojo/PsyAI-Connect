@@ -66,6 +66,18 @@ def test_el_sql_directo_solo_se_usa_en_los_repositorios():
     )
 
 
+def test_las_vistas_no_usan_repositorios():
+    """La vista llama al servicio; solo el servicio habla con el repositorio."""
+    patron = re.compile(r"\bimport\b.*Repository\b|\w+Repository\(\)")
+    violaciones = []
+    for vista in sorted(APPS.glob("*/views.py")):
+        for linea in buscar(vista.read_text(encoding="utf-8-sig"), patron):
+            violaciones.append(f"apps/{vista.relative_to(APPS).as_posix()}:{linea}")
+    assert not violaciones, (
+        "Vistas que usan un repositorio sin pasar por el servicio:\n" + "\n".join(violaciones)
+    )
+
+
 def test_la_guardia_detecta_consultas():
     codigo = (
         "usuario = Register.objects.get(pk=1)\n"
