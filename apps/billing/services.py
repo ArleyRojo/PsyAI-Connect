@@ -101,6 +101,10 @@ class InvoiceService:
         self.auth_repo = AuthRepository()
         self.professional_repo = ProfessionalRepository()
 
+    def get_invoice_for_evidence(self, invoice_id):
+        """Factura con paciente y profesional, para revisar permisos antes de servir la evidencia."""
+        return self.repo.get_invoice_with_payment_relations(invoice_id)
+
     def create_invoice(self, professional_user_id, patient_id, cita_id, items,
                        fechaPago, metodoPago, referencia, notas, evidencia):
         # Validaciones de items ya hechas en la vista

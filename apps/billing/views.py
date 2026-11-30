@@ -7,13 +7,11 @@ from rest_framework.response import Response
 from rest_framework import status as drf_status
 
 from apps.billing.services import InvoiceService
-from apps.billing.repositories import InvoiceRepository
 from apps.core.permissions import IsAuthenticatedDRF, IsProfesional
 
 logger = logging.getLogger(__name__)
 
 invoice_service = InvoiceService()
-invoice_repo = InvoiceRepository()
 
 
 class FacturaListView(APIView):
@@ -204,7 +202,7 @@ class FacturaEvidenciaView(APIView):
         user_id = getattr(request, "user_id", None)
         user_role = getattr(request, "user_role", None)
 
-        factura = InvoiceRepository().get_invoice_with_payment_relations(id_factura)
+        factura = invoice_service.get_invoice_for_evidence(id_factura)
         if factura is None:
             return Response({"success": False, "message": "Factura no encontrada"}, status=drf_status.HTTP_404_NOT_FOUND)
 
