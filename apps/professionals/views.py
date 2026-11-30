@@ -499,7 +499,6 @@ class ProfessionalPaymentInfoPublicView(APIView):
     permission_classes = [IsAuthenticatedDRF]
 
     def get(self, request, id_profesional):
-        from apps.professionals.repositories import ProfessionalRepository
         user_id = getattr(request, "user_id", None)
         user_role = getattr(request, "user_role", None)
 
@@ -508,8 +507,7 @@ class ProfessionalPaymentInfoPublicView(APIView):
             pass  # autorizado
         # Permitir a pacientes con relación (asignación, cita o factura)
         elif user_role == "paciente":
-            repo = ProfessionalRepository()
-            if not repo.patient_can_view_payment_info(int(id_profesional), user_id):
+            if not _get_prof_service().patient_can_view_payment_info(int(id_profesional), user_id):
                 return Response({"success": False, "message": "No autorizado"}, status=status.HTTP_403_FORBIDDEN)
         else:
             return Response({"success": False, "message": "No autorizado"}, status=status.HTTP_403_FORBIDDEN)

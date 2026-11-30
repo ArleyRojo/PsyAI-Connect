@@ -20,6 +20,10 @@ class ProfessionalService:
     def get_payment_info(self, professional_id):
         return self.repo.get_payment_info_or_unsaved(professional_id)
 
+    def patient_can_view_payment_info(self, professional_id, patient_id):
+        """El paciente ve los datos de cobro solo si tiene asignación, cita o factura con el profesional."""
+        return self.repo.patient_can_view_payment_info(professional_id, patient_id)
+
     def update_payment_info(self, professional_id, data):
         info, _ = self.repo.get_or_create_payment_info(professional_id)
         for field in ("qr_image", "mensaje_texto"):
