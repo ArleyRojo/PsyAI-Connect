@@ -334,16 +334,20 @@ class AdminRepository:
         except Register.DoesNotExist:
             pass
 
-    def block_user(self, user_id, accion, motivo=None):
+    def block_user(self, user_id, accion, motivo=None, ip=None):
         activo = 0 if accion in ("bloquear", "suspender") else 1
         estado = "Suspendida" if activo == 0 else "Activa"
         user_info = None
         try:
             user = Register.objects.get(idUsuario=user_id)
+            estaba_suspendida = user.estadoCuenta == "Suspendida"
             user.activo = bool(activo)
             user.estadoCuenta = estado
             user.save(update_fields=["activo", "estadoCuenta"])
             user_info = {"nombre": user.nombre, "email": user.email}
+            if estaba_suspendida and estado == "Activa":
+                # Antes lo hacía el trigger trg_registrar_reactivacion de MySQL
+                AuditoriaAccesos.objects.create(idUsuario=user, accion="Reactivación de cuenta", ip=ip)
             accion_str = "Suspender usuario" if activo == 0 else "Reestablecer usuario"
             detalle = f"{'Suspendido' if activo == 0 else 'Reestablecido'}: {user.nombre}"
             if motivo:

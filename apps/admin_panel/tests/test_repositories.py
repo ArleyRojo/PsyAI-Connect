@@ -317,3 +317,41 @@ class TestAdminNotificationMixedChannels:
         assert mock_notify.call_count == 4
         # El profesional recibe correo directo → 1 enviado adicional
         assert enviados >= 1
+
+
+# ── Reactivación de cuenta en AuditoriaAccesos (antes: trigger de MySQL) ─────
+
+
+@pytest.mark.django_db
+class TestReactivacionEnAuditoria:
+    def _usuario(self, estado):
+        return Register.objects.create(
+            nombre="Ana", email="ana@test.com", contrasena="x", rol="paciente",
+            activo=estado == "Activa", estadoCuenta=estado,
+        )
+
+    def test_reactivar_una_cuenta_suspendida_queda_auditado(self):
+        from apps.admin_panel.models import AuditoriaAccesos
+        usuario = self._usuario("Suspendida")
+
+        AdminRepository().block_user(usuario.idUsuario, "reestablecer", "Cumplió la sanción", ip="10.0.0.5")
+
+        acceso = AuditoriaAccesos.objects.get(idUsuario=usuario)
+        assert acceso.accion == "Reactivación de cuenta"
+        assert acceso.ip == "10.0.0.5"
+
+    def test_suspender_no_crea_registro_de_reactivacion(self):
+        from apps.admin_panel.models import AuditoriaAccesos
+        usuario = self._usuario("Activa")
+
+        AdminRepository().block_user(usuario.idUsuario, "suspender")
+
+        assert not AuditoriaAccesos.objects.filter(idUsuario=usuario).exists()
+
+    def test_reestablecer_una_cuenta_ya_activa_no_crea_registro(self):
+        from apps.admin_panel.models import AuditoriaAccesos
+        usuario = self._usuario("Activa")
+
+        AdminRepository().block_user(usuario.idUsuario, "reestablecer", "Sin cambios")
+
+        assert not AuditoriaAccesos.objects.filter(idUsuario=usuario).exists()

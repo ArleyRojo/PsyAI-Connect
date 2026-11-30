@@ -173,6 +173,7 @@ class AdminUsuarioViewSet(viewsets.ViewSet):
                 )
             data["idUsuario"] = int(pk)
             data["admin_id"] = getattr(request, "user_id", None)
+            data["ip"] = _normalize_ip(request.META.get("REMOTE_ADDR", ""))
             # Pasar motivo si viene en el request
             if data.get("motivo"):
                 data["motivo"] = data.get("motivo").strip()
