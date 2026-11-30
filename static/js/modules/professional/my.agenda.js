@@ -47,7 +47,7 @@ async function guardarDisponibilidad() {
         let camposFaltantes = [];
         if (!fecha) camposFaltantes.push('Fecha');
         if (!horaSeleccionada) camposFaltantes.push('Horario');
-        PsyAIAlerts.warning('Campos Requeridos', `Falta: ${camposFaltantes.join(', ')}`);
+        PsyAIAlerts.warning(`Falta: ${camposFaltantes.join(', ')}`, 'Campos Requeridos');
         return;
     }
 
@@ -63,15 +63,15 @@ async function guardarDisponibilidad() {
 
         const data = await response.json();
         if (data.success) {
-            PsyAIAlerts.success('Disponibilidad Creada', 'Tu disponibilidad ha sido configurada correctamente.');
+            PsyAIAlerts.success('Tu disponibilidad ha sido configurada correctamente.', 'Disponibilidad Creada');
             document.getElementById('fecha').value = '';
             document.getElementById('hora_disponible').value = '';
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo crear la disponibilidad.');
+            PsyAIAlerts.error(data.message || 'No se pudo crear la disponibilidad.', 'Error');
         }
     } catch(err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'Error de conexión.');
+        PsyAIAlerts.error('Error de conexión.', 'Error');
     }
 }
 
@@ -143,7 +143,7 @@ async function agendarCita() {
         if (!hora) camposFaltantes.push('Hora');
         if (!tipoCita) camposFaltantes.push('Tipo de Cita');
         if (!motivo) camposFaltantes.push('Motivo');
-        PsyAIAlerts.warning('Campos Requeridos', `Falta: ${camposFaltantes.join(', ')}`);
+        PsyAIAlerts.warning(`Falta: ${camposFaltantes.join(', ')}`, 'Campos Requeridos');
         return;
     }
 
@@ -160,7 +160,7 @@ async function agendarCita() {
         const data = await res.json();
 
         if (data.success) {
-            PsyAIAlerts.success('Cita Agendada', 'La cita ha sido creada correctamente.');
+            PsyAIAlerts.success('La cita ha sido creada correctamente.', 'Cita Agendada');
             document.getElementById('citaProfesional').value = '';
             document.getElementById('citaPaciente').value = '';
             document.getElementById('citaFecha').value = '';
@@ -169,11 +169,11 @@ async function agendarCita() {
             document.getElementById('citaMotivo').value = '';
             cargarCitasProfesional();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo agendar la cita.');
+            PsyAIAlerts.error(data.message || 'No se pudo agendar la cita.', 'Error');
         }
     } catch(err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'Error de conexión.');
+        PsyAIAlerts.error('Error de conexión.', 'Error');
     }
 }
 
@@ -428,14 +428,14 @@ async function completarCita(idCita) {
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.success) {
-            PsyAIAlerts.success('Cita completada', 'El paciente ya puede calificar la atención.');
+            PsyAIAlerts.success('El paciente ya puede calificar la atención.', 'Cita completada');
             cargarCitasProfesional();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo completar la cita.');
+            PsyAIAlerts.error(data.message || 'No se pudo completar la cita.', 'Error');
         }
     } catch (err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'Error de conexión.');
+        PsyAIAlerts.error('Error de conexión.', 'Error');
     }
 }
 
@@ -449,14 +449,14 @@ async function confirmarCita(idCita) {
         });
         const data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success('Cita Confirmada', 'La cita ha sido confirmada y la factura generada.');
+            PsyAIAlerts.success('La cita ha sido confirmada y la factura generada.', 'Cita Confirmada');
             cargarCitasProfesional();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo confirmar la cita.');
+            PsyAIAlerts.error(data.message || 'No se pudo confirmar la cita.', 'Error');
         }
     } catch(err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'Error de conexión.');
+        PsyAIAlerts.error('Error de conexión.', 'Error');
     }
 }
 
@@ -465,7 +465,7 @@ async function confirmarCancelacionProfesional() {
 
     const motivo = document.getElementById('motivoCancelacionPro').value.trim();
     if (!motivo) {
-        PsyAIAlerts.warning('Campo requerido', 'Debes indicar el motivo de la cancelación.');
+        PsyAIAlerts.warning('Debes indicar el motivo de la cancelación.', 'Campo requerido');
         return;
     }
 
@@ -485,14 +485,14 @@ async function confirmarCancelacionProfesional() {
         _modalCancelarCitaPro.hide();
 
         if (data.success) {
-            PsyAIAlerts.success('Cita Cancelada', 'La cita ha sido cancelada exitosamente.');
+            PsyAIAlerts.success('La cita ha sido cancelada exitosamente.', 'Cita Cancelada');
             cargarCitasProfesional();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo cancelar la cita.');
+            PsyAIAlerts.error(data.message || 'No se pudo cancelar la cita.', 'Error');
         }
     } catch(err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'Error de conexión.');
+        PsyAIAlerts.error('Error de conexión.', 'Error');
     } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-ban me-1"></i>Confirmar Cancelación';

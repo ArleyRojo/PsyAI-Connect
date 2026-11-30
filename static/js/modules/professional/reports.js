@@ -261,17 +261,17 @@ async function generarReporte() {
     const tipoReporte = document.getElementById("tipo_reporte").value;
 
     if (!fechaInicio || !fechaFin) {
-        PsyAIAlerts.warning('Fechas Requeridas', 'Debes ingresar la fecha de inicio y la fecha de fin');
+        PsyAIAlerts.warning('Debes ingresar la fecha de inicio y la fecha de fin', 'Fechas Requeridas');
         return;
     }
 
     if (new Date(fechaFin) < new Date(fechaInicio)) {
-        PsyAIAlerts.warning('Fecha Inválida', 'La fecha de fin no puede ser anterior a la fecha de inicio');
+        PsyAIAlerts.warning('La fecha de fin no puede ser anterior a la fecha de inicio', 'Fecha Inválida');
         return;
     }
 
     if (!tipoReporte) {
-        PsyAIAlerts.warning('Campo Requerido', 'Selecciona un tipo de reporte');
+        PsyAIAlerts.warning('Selecciona un tipo de reporte', 'Campo Requerido');
         return;
     }
 
@@ -289,21 +289,21 @@ async function generarReporte() {
         });
 
         if (res.status === 401) {
-            PsyAIAlerts.error('Sesión Expirada', 'Por favor inicia sesión nuevamente');
+            PsyAIAlerts.error('Por favor inicia sesión nuevamente', 'Sesión Expirada');
             return;
         }
 
         const data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success('Reporte Generado', 'El reporte se ha creado correctamente');
+            PsyAIAlerts.success('El reporte se ha creado correctamente', 'Reporte Generado');
             localStorage.setItem('psyai_dashboard_update', Date.now());
             registrarActividadReciente('reporte', 'Reporte generado', 'Tipo: ' + tipoReporte);
             cargarReportes();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo generar el reporte');
+            PsyAIAlerts.error(data.message || 'No se pudo generar el reporte', 'Error');
         }
     } catch(e) {
-        PsyAIAlerts.error('Error', 'Error de conexión');
+        PsyAIAlerts.error('Error de conexión', 'Error');
     }
 }
 
@@ -389,15 +389,15 @@ document.getElementById("btnGuardarEdicion").addEventListener("click", async fun
         const data = await res.json();
         bootstrap.Modal.getInstance(document.getElementById("modalEditarReporte")).hide();
         if (data.success) {
-            PsyAIAlerts.success('Actualizado', 'Reporte actualizado correctamente');
+            PsyAIAlerts.success('Reporte actualizado correctamente', 'Actualizado');
             localStorage.setItem('psyai_dashboard_update', Date.now());
             registrarActividadReciente('reporte', 'Reporte actualizado', 'Estado: ' + estado);
             cargarReportes();
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo actualizar');
+            PsyAIAlerts.error(data.message || 'No se pudo actualizar', 'Error');
         }
     } catch(e) {
-        PsyAIAlerts.error('Error', 'Error de conexión');
+        PsyAIAlerts.error('Error de conexión', 'Error');
     }
 });
 
@@ -437,11 +437,11 @@ document.getElementById("btnConfirmarEliminar").addEventListener("click", async 
             
             localStorage.setItem('psyai_dashboard_update', Date.now());
             registrarActividadReciente('reporte', 'Reporte eliminado', reporteEliminado?.paciente || 'Reporte');
-            PsyAIAlerts.success('Eliminado', 'Reporte eliminado correctamente');
+            PsyAIAlerts.success('Reporte eliminado correctamente', 'Eliminado');
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo eliminar');
+            PsyAIAlerts.error(data.message || 'No se pudo eliminar', 'Error');
         }
     } catch(e) {
-        PsyAIAlerts.error('Error', 'Error de conexión');
+        PsyAIAlerts.error('Error de conexión', 'Error');
     }
 });

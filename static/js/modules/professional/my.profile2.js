@@ -371,7 +371,7 @@ async function guardarPagoInfo() {
         const data = await res.json();
         if (data.success) {
             if (typeof PsyAIAlerts !== 'undefined' && PsyAIAlerts.success) {
-                PsyAIAlerts.success('Éxito', 'Datos de cobro actualizados correctamente');
+                PsyAIAlerts.success('Datos de cobro actualizados correctamente', 'Éxito');
             } else if (typeof mostrarToast === 'function') {
                 mostrarToast('Datos de cobro actualizados correctamente', 'success');
             }
@@ -383,7 +383,7 @@ async function guardarPagoInfo() {
         } else {
             const err = data.message || 'Error al guardar datos de cobro';
             if (typeof PsyAIAlerts !== 'undefined' && PsyAIAlerts.error) {
-                PsyAIAlerts.error('Error', err);
+                PsyAIAlerts.error(err, 'Error');
             } else if (typeof mostrarToast === 'function') {
                 mostrarToast(err, 'error');
             }
@@ -391,7 +391,7 @@ async function guardarPagoInfo() {
     } catch(e) {
         console.error(e);
         if (typeof PsyAIAlerts !== 'undefined' && PsyAIAlerts.error) {
-            PsyAIAlerts.error('Error', 'Error de conexión al guardar datos de cobro');
+            PsyAIAlerts.error('Error de conexión al guardar datos de cobro', 'Error');
         } else if (typeof mostrarToast === 'function') {
             mostrarToast('Error de conexión al guardar datos de cobro', 'error');
         }

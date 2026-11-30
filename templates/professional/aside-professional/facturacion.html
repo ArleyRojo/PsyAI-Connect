@@ -299,10 +299,10 @@
 </div>
 
 {% include 'base/partials/scripts.html' %}
-<script src="/js/core/shared/alerts.js?v=20261023-1"></script>
+<script src="/js/core/shared/alerts.js?v=20261130-window"></script>
 <script src="/js/modules/auth/auth-ui.js?v=20260803-1"></script>
 <script src="/js/modules/professional/aside.js?v=20261106-media-change"></script>
-<script src="/js/modules/auth/logout.js?v=20261023-1"></script>
+<script src="/js/modules/auth/logout.js?v=20261130-alertas"></script>
 <script src="/js/core/shared/nombre.usuario.js?v=20260711-1"></script>
 <script>
 var facturaIdAnular = null;
@@ -507,7 +507,7 @@ function abrirModalNuevaFactura() {
 
 async function guardarFactura() {
     var idPaciente = document.getElementById("selectPaciente").value;
-    if (!idPaciente) { PsyAIAlerts.error("Error", "Selecciona un paciente"); return; }
+    if (!idPaciente) { PsyAIAlerts.error("Selecciona un paciente", "Error"); return; }
     var items = [];
     document.querySelectorAll(".item-row").forEach(function(row) {
         var desc = row.querySelector(".item-desc").value.trim();
@@ -516,21 +516,21 @@ async function guardarFactura() {
             items.push({descripcion: desc, precioUnitario: precio});
         }
     });
-    if (items.length === 0) { PsyAIAlerts.error("Error", "Agrega al menos un item válido"); return; }
+    if (items.length === 0) { PsyAIAlerts.error("Agrega al menos un item válido", "Error"); return; }
 
     var fechaPago = document.getElementById("inputFechaPago").value;
-    if (!fechaPago) { PsyAIAlerts.error("Error", "Indica la fecha del pago"); return; }
+    if (!fechaPago) { PsyAIAlerts.error("Indica la fecha del pago", "Error"); return; }
     var metodoPago = document.getElementById("selectMetodoPago").value;
-    if (!metodoPago) { PsyAIAlerts.error("Error", "Selecciona el método de pago"); return; }
+    if (!metodoPago) { PsyAIAlerts.error("Selecciona el método de pago", "Error"); return; }
 
     var evidenciaInput = document.getElementById("inputEvidenciaNueva");
     var evidenciaFile = evidenciaInput && evidenciaInput.files ? evidenciaInput.files[0] : null;
     if (!evidenciaFile) {
-        PsyAIAlerts.error("Error", "Debes adjuntar el comprobante o evidencia del pago");
+        PsyAIAlerts.error("Debes adjuntar el comprobante o evidencia del pago", "Error");
         return;
     }
     var msgErr = validarEvidencia(evidenciaFile);
-    if (msgErr) { PsyAIAlerts.error("Error", msgErr); return; }
+    if (msgErr) { PsyAIAlerts.error(msgErr, "Error"); return; }
 
     var btn = document.getElementById("btnGuardarFactura");
     btn.disabled = true;
@@ -557,14 +557,14 @@ async function guardarFactura() {
         });
         var data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success("Éxito", "Pago registrado y factura creada correctamente");
+            PsyAIAlerts.success("Pago registrado y factura creada correctamente", "Éxito");
             bootstrap.Modal.getInstance(document.getElementById("modalNuevaFactura")).hide();
             cargarFacturasProfesional();
         } else {
-            PsyAIAlerts.error("Error", data.message || "No se pudo registrar el pago");
+            PsyAIAlerts.error(data.message || "No se pudo registrar el pago", "Error");
         }
     } catch (e) {
-        PsyAIAlerts.error("Error", "Error de conexión al registrar el pago");
+        PsyAIAlerts.error("Error de conexión al registrar el pago", "Error");
     } finally {
         btn.disabled = false;
         btn.innerHTML = "Registrar Pago";
@@ -641,14 +641,14 @@ async function confirmarAnularFactura() {
         });
         var data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success("Anulada", "Factura anulada correctamente");
+            PsyAIAlerts.success("Factura anulada correctamente", "Anulada");
             bootstrap.Modal.getInstance(document.getElementById("modalAnularFactura")).hide();
             cargarFacturasProfesional();
         } else {
-            PsyAIAlerts.error("Error", data.message || "No se pudo anular");
+            PsyAIAlerts.error(data.message || "No se pudo anular", "Error");
         }
     } catch (e) {
-        PsyAIAlerts.error("Error", "Error de conexión");
+        PsyAIAlerts.error("Error de conexión", "Error");
     } finally {
         btn.disabled = false;
         btn.innerHTML = "Sí, anular";
@@ -747,7 +747,7 @@ async function enviarEvidencia() {
         });
         var data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success("Completado", "Pago confirmado y paciente notificado");
+            PsyAIAlerts.success("Pago confirmado y paciente notificado", "Completado");
             bootstrap.Modal.getInstance(document.getElementById("modalEvidenciaPago")).hide();
             cargarFacturasProfesional();
         } else {
