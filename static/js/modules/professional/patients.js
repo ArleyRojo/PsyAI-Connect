@@ -69,7 +69,7 @@ async function manejarErrorApi(res, container) {
             } else {
                 // Sin contenedor: usar PsyAIAlerts si existe, sino console
                 if (window.PsyAIAlerts?.info) {
-                    window.PsyAIAlerts.info("Verificación pendiente", msg);
+                    window.PsyAIAlerts.info(msg, "Verificación pendiente");
                 } else {
                     console.warn(msg);
                 }
@@ -256,20 +256,14 @@ async function seleccionarPaciente(id, nombre, fotoPerfil, email, btn) {
         });
         var asignacion = await asignacionRes.json();
         if (!asignacionRes.ok || !asignacion.success) {
-            if (window.PsyAIAlerts?.error) {
-                window.PsyAIAlerts.error("No se pudo asignar", asignacion.message || "Verifica que tu cuenta profesional este aprobada.");
-            } else {
-                window.alert(asignacion.message || "Verifica que tu cuenta profesional este aprobada.");
-            }
+            PsyAIAlerts.error(asignacion.message || "Verifica que tu cuenta profesional este aprobada.", "No se pudo asignar");
             return;
         }
         pacientesAsignados.add(Number(id));
 
         // Si ya estaba seleccionado, solo avisar
         if (pacienteSeleccionado === id) {
-            PsyAIAlerts
-                ? PsyAIAlerts.info('Ya seleccionado', 'Este paciente ya está seleccionado')
-                : alert('Este paciente ya está seleccionado');
+            PsyAIAlerts.info('Este paciente ya está seleccionado', 'Ya seleccionado');
             return;
         }
 
@@ -333,7 +327,7 @@ async function seleccionarPaciente(id, nombre, fotoPerfil, email, btn) {
 
     } catch (e) {
         console.error(e);
-        alert('Error al seleccionar: ' + e.message);
+        PsyAIAlerts.error('No se pudo seleccionar el paciente: ' + e.message, 'Error');
     }
 }
 

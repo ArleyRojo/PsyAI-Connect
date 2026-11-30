@@ -40,11 +40,7 @@ var ESTADO_SALUD_OPCIONES = [
 
 function irAPaso(paso) {
     if (paso === 2 && !pacienteSeleccionado) {
-        if (typeof PsyAIAlerts !== 'undefined') {
-            PsyAIAlerts.warning('Selecciona un paciente', 'Debes seleccionar un paciente antes de pasar a la ficha clínica.');
-        } else {
-            alert('Debes seleccionar un paciente antes de continuar.');
-        }
+        PsyAIAlerts.warning('Debes seleccionar un paciente antes de pasar a la ficha clínica.', 'Selecciona un paciente');
         return;
     }
 
@@ -177,7 +173,7 @@ async function verificarAnamnesis(pacienteId) {
                 badgeEstado.innerHTML = "<i class='fas fa-lock me-1'></i>Creada por otro profesional";
             }
             if (typeof PsyAIAlerts !== 'undefined') {
-                PsyAIAlerts.warning('Acceso Restringido', 'La anamnesis de este paciente fue registrada por otro profesional y solo puede ser gestionada por su autor.');
+                PsyAIAlerts.warning('La anamnesis de este paciente fue registrada por otro profesional y solo puede ser gestionada por su autor.', 'Acceso Restringido');
             }
             return;
         }
@@ -415,11 +411,7 @@ function validarAnamnesis() {
         var el = document.getElementById(campo.id);
         var val = el ? el.value.trim() : "";
         if (!val) {
-            if (typeof PsyAIAlerts !== 'undefined') {
-                PsyAIAlerts.warning("Campo obligatorio", "Por favor completa el campo requerido: " + campo.nombre);
-            } else {
-                alert("Por favor completa: " + campo.nombre);
-            }
+            PsyAIAlerts.warning("Por favor completa el campo requerido: " + campo.nombre, "Campo obligatorio");
             if (el) {
                 el.focus();
                 el.classList.add("is-invalid");
@@ -507,11 +499,7 @@ function recopilarPayloadAnamnesis() {
 
 async function guardarOActualizarAnamnesis() {
     if (!pacienteSeleccionado) {
-        if (typeof PsyAIAlerts !== 'undefined') {
-            PsyAIAlerts.warning("Sin paciente", "Selecciona primero un paciente.");
-        } else {
-            alert("Selecciona primero un paciente.");
-        }
+        PsyAIAlerts.warning("Selecciona primero un paciente.", "Sin paciente");
         return;
     }
 
@@ -545,11 +533,7 @@ async function guardarOActualizarAnamnesis() {
                 ? "Anamnesis actualizada correctamente"
                 : "Anamnesis registrada correctamente";
 
-            if (typeof PsyAIAlerts !== 'undefined') {
-                PsyAIAlerts.success("Ficha Guardada", msg);
-            } else {
-                alert(msg);
-            }
+            PsyAIAlerts.success(msg, "Ficha Guardada");
 
             // Cambiar a modo edición con los datos retornados
             modoEdicionAnamnesis = true;
@@ -575,19 +559,11 @@ async function guardarOActualizarAnamnesis() {
             localStorage.setItem('psyai_dashboard_update', Date.now());
         } else {
             var errorMsg = data.message || "Error al procesar la anamnesis";
-            if (typeof PsyAIAlerts !== 'undefined') {
-                PsyAIAlerts.error("Error", errorMsg);
-            } else {
-                alert("Error: " + errorMsg);
-            }
+            PsyAIAlerts.error(errorMsg, "Error");
         }
     } catch (e) {
         console.error("Error en guardarOActualizarAnamnesis:", e);
-        if (typeof PsyAIAlerts !== 'undefined') {
-            PsyAIAlerts.error("Error de conexión", e.message || "No fue posible conectar con el servidor.");
-        } else {
-            alert("Error de conexión");
-        }
+        PsyAIAlerts.error(e.message || "No fue posible conectar con el servidor.", "Error de conexión");
     } finally {
         if (btnGuardar) {
             btnGuardar.disabled = false;
