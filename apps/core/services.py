@@ -18,6 +18,19 @@ class CoreService:
     def __init__(self):
         self.repo = CoreRepository()
 
+    def foto_de_perfil_publica(self, nombre_archivo):
+        """True si el archivo es la foto de perfil de algún usuario (las únicas subidas públicas)."""
+        from apps.authentication.repositories import AuthRepository
+        return AuthRepository().user_has_profile_photo(nombre_archivo)
+
+    def paciente_activo(self, user_id):
+        from apps.authentication.repositories import AuthRepository
+        return AuthRepository().get_active_patient_user(user_id)
+
+    def perfil_paciente(self, user_id):
+        from apps.patients.repositories import PatientRepository
+        return PatientRepository().get_patient_profile_or_none(user_id)
+
     def _get_site_url(self):
         return getattr(settings, "SITE_URL", "http://localhost:8000")
 
