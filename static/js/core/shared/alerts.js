@@ -121,6 +121,11 @@ const PsyAIAlerts = {
     }
 };
 
+// "const" no crea window.PsyAIAlerts: sin esta línea, los archivos que revisan
+// window.PsyAIAlerts (roles, seguridad, mantenimiento, asignaciones, pacientes,
+// notificaciones, estado de cuenta) creían que no había alertas y no mostraban nada.
+window.PsyAIAlerts = PsyAIAlerts;
+
 function showAlert(type, message, title) {
     return PsyAIAlerts[type] ? PsyAIAlerts[type](message, title) : PsyAIAlerts.info(message, title);
 }
