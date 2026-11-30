@@ -94,7 +94,7 @@ async function cargarConfig() {
         }
     } catch(e) {
         console.error('Error cargando configuración:', e);
-        PsyAIAlerts.error('Error de carga', 'No se pudo cargar la configuraci&oacute;n. Recarga la p&aacute;gina antes de guardar.');
+        PsyAIAlerts.error('No se pudo cargar la configuraci&oacute;n. Recarga la p&aacute;gina antes de guardar.', 'Error de carga');
         const btnGuardar = document.getElementById('btnGuardar');
         if (btnGuardar) {
             btnGuardar.disabled = true;
@@ -168,7 +168,7 @@ function configurarFormularioConfig() {
         e.preventDefault();
 
         if (!configCargada) {
-            PsyAIAlerts.error('Configuraci&oacute;n no cargada', 'Espera a que la configuraci&oacute;n termine de cargar antes de guardar, o recarga la p&aacute;gina.');
+            PsyAIAlerts.error('Espera a que la configuraci&oacute;n termine de cargar antes de guardar, o recarga la p&aacute;gina.', 'Configuraci&oacute;n no cargada');
             return;
         }
 
@@ -194,7 +194,7 @@ function configurarFormularioConfig() {
         });
         
         if (!hayCambios) {
-            PsyAIAlerts.info('Sin cambios', 'No hay modificaciones para guardar.');
+            PsyAIAlerts.info('No hay modificaciones para guardar.', 'Sin cambios');
             return;
         }
         
@@ -218,7 +218,7 @@ function configurarFormularioConfig() {
             const result = await res.json();
             
             if (result.success) {
-                PsyAIAlerts.success('Configuración Guardada', 'La configuración del chatbot se ha guardado correctamente.');
+                PsyAIAlerts.success('La configuración del chatbot se ha guardado correctamente.', 'Configuración Guardada');
                 notificarCambioConfigChatbot(currentData.max_tokens, currentData.max_tokens_user, currentData.daily_message_limit);
                 if (result.message) {
                     document.getElementById('saveInfo').textContent = 'Última modificación: ' + result.message;
@@ -226,7 +226,7 @@ function configurarFormularioConfig() {
                 }
                 originalConfig = { ...currentData };
             } else {
-                PsyAIAlerts.error('Error', result.message || 'No se pudo guardar la configuración.');
+                PsyAIAlerts.error(result.message || 'No se pudo guardar la configuración.', 'Error');
             }
         } catch(e) {
             console.error('Error guardando configuración:', e);
@@ -234,7 +234,7 @@ function configurarFormularioConfig() {
             const msg = isNetwork
                 ? 'Sin conexión a la red. Verifica tu conexión a internet.'
                 : `Error al guardar: ${e.message}`;
-            PsyAIAlerts.error('Error al guardar', msg);
+            PsyAIAlerts.error(msg, 'Error al guardar');
         } finally {
             btn.innerHTML = btnText;
             btn.disabled = false;
@@ -470,7 +470,7 @@ function formatFechaRelativa(fecha) {
 function exportarConversacion(nombre) {
     const paciente = pacientesData.find(p => p.nombre === nombre);
     if (!paciente) {
-        PsyAIAlerts.warning('Sin datos', 'No se encontró la conversación para exportar.');
+        PsyAIAlerts.warning('No se encontró la conversación para exportar.', 'Sin datos');
         return;
     }
     const lines = [];
@@ -509,7 +509,7 @@ function exportarConversacion(nombre) {
 
 function exportarConversacionPaciente() {
     if (!pacienteSeleccionado) {
-        PsyAIAlerts.warning('Sin selección', 'Selecciona un paciente primero.');
+        PsyAIAlerts.warning('Selecciona un paciente primero.', 'Sin selección');
         return;
     }
     exportarConversacion(pacienteSeleccionado.nombre);
@@ -652,7 +652,7 @@ async function guardarRiskTerms() {
         const data = await res.json();
         if (!data.success) {
             console.error('Error guardando palabras de riesgo:', data.message);
-            PsyAIAlerts.error('Error al guardar', data.message || 'No se pudieron guardar las palabras de riesgo.');
+            PsyAIAlerts.error(data.message || 'No se pudieron guardar las palabras de riesgo.', 'Error al guardar');
         }
     } catch(e) {
         console.error('Error guardando palabras de riesgo:', e);
@@ -660,7 +660,7 @@ async function guardarRiskTerms() {
         const msg = isNetwork
             ? 'Sin conexión a la red. Verifica tu conexión a internet.'
             : `Error al guardar: ${e.message}`;
-        PsyAIAlerts.error('Error al guardar', msg);
+        PsyAIAlerts.error(msg, 'Error al guardar');
     }
 }
 
@@ -671,12 +671,12 @@ async function agregarPalabra() {
     const nivel = select.value;
 
     if (!palabra) {
-        PsyAIAlerts.warning('Campo vacío', 'Escribe una palabra para agregar.');
+        PsyAIAlerts.warning('Escribe una palabra para agregar.', 'Campo vacío');
         return;
     }
 
     if (riskTerms.some(p => p.palabra.toLowerCase() === palabra)) {
-        PsyAIAlerts.warning('Duplicado', 'Esta palabra ya existe.');
+        PsyAIAlerts.warning('Esta palabra ya existe.', 'Duplicado');
         return;
     }
 
@@ -684,7 +684,7 @@ async function agregarPalabra() {
     input.value = '';
     renderizarRiskTerms();
     await guardarRiskTerms();
-    PsyAIAlerts.success('Agregada', `Palabra "${palabra}" agregada como ${nivel}.`);
+    PsyAIAlerts.success(`Palabra "${palabra}" agregada como ${nivel}.`, 'Agregada');
 }
 
 async function eliminarPalabra(index) {
@@ -692,7 +692,7 @@ async function eliminarPalabra(index) {
     riskTerms.splice(index, 1);
     renderizarRiskTerms();
     await guardarRiskTerms();
-    PsyAIAlerts.info('Eliminada', `Palabra "${palabraEliminada}" removida.`);
+    PsyAIAlerts.info(`Palabra "${palabraEliminada}" removida.`, 'Eliminada');
 }
 
 function configurarAgregarPalabra() {
@@ -744,9 +744,9 @@ async function configurarLimpiarPalabras() {
                 if (result.success) {
                     riskTerms = [];
                     renderizarRiskTerms();
-                    PsyAIAlerts.success('Limpiado', 'Todas las palabras de riesgo han sido eliminadas.');
+                    PsyAIAlerts.success('Todas las palabras de riesgo han sido eliminadas.', 'Limpiado');
                 } else {
-                    PsyAIAlerts.error('Error', result.message || 'No se pudieron eliminar las palabras.');
+                    PsyAIAlerts.error(result.message || 'No se pudieron eliminar las palabras.', 'Error');
                 }
             } catch(e) {
                 console.error('Error al limpiar:', e);
@@ -754,7 +754,7 @@ async function configurarLimpiarPalabras() {
                 const msg = isNetwork
                     ? 'Sin conexión a la red. Verifica tu conexión a internet.'
                     : `Error al eliminar: ${e.message}`;
-                PsyAIAlerts.error('Error al eliminar', msg);
+                PsyAIAlerts.error(msg, 'Error al eliminar');
             }
         });
     }

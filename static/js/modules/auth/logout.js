@@ -320,7 +320,7 @@ async function cerrarSesion() {
     if (typeof mostrarToast === 'function') {
       mostrarToast(msg, 'error');
     } else if (window.PsyAIAlerts) {
-      PsyAIAlerts.error('Error', msg);
+      PsyAIAlerts.error(msg, 'Error');
     } else {
       console.error(msg);
     }

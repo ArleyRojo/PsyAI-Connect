@@ -354,9 +354,9 @@ function set(id, val) { const el = document.getElementById(id); if(el) el.textCo
 
 function mostrarAlerta(tipo, msg) {
     if (tipo === 'success' || tipo === 'error') {
-        PsyAIAlerts.success('Éxito', msg);
+        PsyAIAlerts.success(msg, 'Éxito');
     } else {
-        PsyAIAlerts.error('Error', msg);
+        PsyAIAlerts.error(msg, 'Error');
     }
 }
 

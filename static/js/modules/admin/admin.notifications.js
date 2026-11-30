@@ -445,9 +445,9 @@ function getEnviadoPorBadge(usuario) {
 
 function mostrarAlerta(tipo, msg) {
     if (tipo === 'success') {
-        PsyAIAlerts.success('Éxito', msg);
+        PsyAIAlerts.success(msg, 'Éxito');
     } else {
-        PsyAIAlerts.error('Error', msg);
+        PsyAIAlerts.error(msg, 'Error');
     }
 }
 

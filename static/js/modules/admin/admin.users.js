@@ -62,14 +62,14 @@ async function verificarProfesional(idUsuario) {
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
-            PsyAIAlerts.error('No se pudo verificar', data.message || 'Revisa las credenciales e intenta de nuevo.');
+            PsyAIAlerts.error(data.message || 'Revisa las credenciales e intenta de nuevo.', 'No se pudo verificar');
             return;
         }
-        PsyAIAlerts.success('Profesional verificado', data.message || 'El profesional ya puede acceder a sus funciones clínicas.');
+        PsyAIAlerts.success(data.message || 'El profesional ya puede acceder a sus funciones clínicas.', 'Profesional verificado');
         await Promise.all([cargarProfesionalesPendientes(), cargarUsuarios()]);
     } catch (error) {
         console.error('Error verificando profesional:', error);
-        PsyAIAlerts.error('Error de conexión', 'No se pudo verificar el profesional.');
+        PsyAIAlerts.error('No se pudo verificar el profesional.', 'Error de conexión');
     }
 }
 
@@ -249,15 +249,15 @@ async function guardarNuevoUsuario() {
         if (!email) camposFaltantes.push('Correo');
         if (!rol) camposFaltantes.push('Rol');
         if (!contrasena) camposFaltantes.push('Contraseña');
-        PsyAIAlerts.warning('Campos Requeridos', `Falta: ${camposFaltantes.join(', ')}`);
+        PsyAIAlerts.warning(`Falta: ${camposFaltantes.join(', ')}`, 'Campos Requeridos');
         return;
     }
     if (contrasena !== contrasena2) {
-        PsyAIAlerts.error('Error', 'Las contraseñas no coinciden');
+        PsyAIAlerts.error('Las contraseñas no coinciden', 'Error');
         return;
     }
     if (contrasena.length < 8) {
-        PsyAIAlerts.error('Error', 'La contraseña debe tener al menos 8 caracteres');
+        PsyAIAlerts.error('La contraseña debe tener al menos 8 caracteres', 'Error');
         return;
     }
 
@@ -270,18 +270,18 @@ async function guardarNuevoUsuario() {
         });
         const data = await res.json();
         if (data.success) {
-            PsyAIAlerts.success('Usuario Creado', data.message || 'Usuario creado correctamente');
+            PsyAIAlerts.success(data.message || 'Usuario creado correctamente', 'Usuario Creado');
             document.getElementById('formNuevoUsuario').reset();
             cargarUsuarios();
             setTimeout(() => {
                 mostrarTabUsuarios('todos', document.querySelector('.users-tab, .logs-tab'));
             }, 1000);
         } else {
-            PsyAIAlerts.error('Error', data.message || 'No se pudo crear el usuario');
+            PsyAIAlerts.error(data.message || 'No se pudo crear el usuario', 'Error');
         }
     } catch(e) {
         console.error(e);
-        PsyAIAlerts.error('Error', 'Error de conexión');
+        PsyAIAlerts.error('Error de conexión', 'Error');
     }
 }
 function abrirEditar(id, nombre, email, rol, estado) {
@@ -299,7 +299,7 @@ async function guardarEdicion() {
     const estado = document.getElementById('editEstado')?.value;
 
     if (!nombre || !email) {
-        PsyAIAlerts.warning('Campos Requeridos', 'Nombre y correo son obligatorios');
+        PsyAIAlerts.warning('Nombre y correo son obligatorios', 'Campos Requeridos');
         return;
     }
 
@@ -312,10 +312,10 @@ async function guardarEdicion() {
     const data = await res.json();
     if (data.success) {
         bootstrap.Modal.getInstance(document.getElementById('modalEditarUsuario'))?.hide();
-        PsyAIAlerts.success('Actualizado', 'Usuario actualizado correctamente');
+        PsyAIAlerts.success('Usuario actualizado correctamente', 'Actualizado');
         cargarUsuarios();
     } else {
-        PsyAIAlerts.error('Error', data.message);
+        PsyAIAlerts.error(data.message, 'Error');
     }
 }
 
@@ -333,10 +333,10 @@ async function confirmarEliminar() {
     const data = await res.json();
     if (data.success) {
         bootstrap.Modal.getInstance(document.getElementById('modalEliminarUsuario'))?.hide();
-        PsyAIAlerts.success('Eliminado', 'Usuario eliminado correctamente');
+        PsyAIAlerts.success('Usuario eliminado correctamente', 'Eliminado');
         cargarUsuarios();
     } else {
-        PsyAIAlerts.error('Error', data.message);
+        PsyAIAlerts.error(data.message, 'Error');
     }
 }
 
@@ -396,10 +396,10 @@ async function confirmarBloqueo() {
     const data = await res.json();
     if (data.success) {
         bootstrap.Modal.getInstance(document.getElementById('modalBloqueo'))?.hide();
-        PsyAIAlerts.success('Actualizado', accion === 'suspender' ? 'Usuario suspendido' : 'Cuenta restablecida');
+        PsyAIAlerts.success(accion === 'suspender' ? 'Usuario suspendido' : 'Cuenta restablecida', 'Actualizado');
         cargarUsuarios();
     } else {
-        PsyAIAlerts.error('Error', data.message);
+        PsyAIAlerts.error(data.message, 'Error');
     }
 }
 
