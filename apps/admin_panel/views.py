@@ -15,11 +15,9 @@ from apps.admin_panel.services import (
 )
 from apps.core.permissions import IsAuthenticatedDRF, IsAdmin
 from apps.core.renderers import EventStreamRenderer
-from apps.admin_panel.repositories import AdminRepository
 from apps.authentication.services import cuenta_activa
 
 admin_service = AdminService()
-admin_repo = AdminRepository()
 
 
 class AdminDiagnosticoAPIView(APIView):
@@ -109,14 +107,14 @@ class AdminLogsStreamAPIView(APIView):
                             return
 
                     telemetry_service.sse_heartbeat(client_ip)
-                    current_version = AdminRepository.get_logs_version()
+                    current_version = AdminService.logs_version()
                     now = _time.time()
                     force = current_version != last_version
                     timed = now - last_emit >= 3
                     if force or timed:
                         last_version = current_version
                         last_emit = now
-                        logs = admin_repo.get_logs(limit=10)
+                        logs = admin_service.get_recent_logs(limit=10)
                         logs.sort(key=lambda x: x.get("fecha", ""), reverse=True)
                         yield f"data: {json.dumps({'success': True, 'logs': logs})}\n\n"
                         poll_count = 0
@@ -266,7 +264,7 @@ class AdminOnlineAPIView(APIView):
 
     def get(self, request):
         ids = get_active_user_ids()
-        usuarios = admin_repo.get_users_by_ids(ids)
+        usuarios = admin_service.get_online_users(ids)
         return Response({"success": True, "usuarios": usuarios, "total": len(usuarios)}, status=200)
 
 

@@ -32,6 +32,17 @@ class AdminService:
     def get_account_status(self, user_id):
         return self.auth_repo.get_user_account_status_or_none(user_id)
 
+    @staticmethod
+    def logs_version():
+        """Número que cambia cada vez que se registra un log (lo usa el stream de logs)."""
+        return AdminRepository.get_logs_version()
+
+    def get_recent_logs(self, limit=10):
+        return self.repo.get_logs(limit=limit)
+
+    def get_online_users(self, user_ids):
+        return self.repo.get_users_by_ids(user_ids)
+
     def get_user_email(self, user_id):
         return self.auth_repo.get_user_email(user_id)
 
