@@ -240,3 +240,10 @@ class TestGetChatbotHistorial:
         assert status == 200
         assert len(payload["pacientes"]) == 1
         assert payload["pacientes"][0]["nivel_max"] == "Alto"
+
+    def test_error_de_base_devuelve_500(self, admin_service, mock_admin_repo):
+        mock_admin_repo.get_chatbot_historial_rows.side_effect = Exception("relation does not exist")
+        payload, status = admin_service.get_chatbot_historial()
+        assert status == 500
+        assert payload["success"] is False
+        assert "vista" not in payload["message"]

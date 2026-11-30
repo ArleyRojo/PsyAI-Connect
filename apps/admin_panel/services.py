@@ -112,7 +112,7 @@ class AdminService:
                 }, 400
             data["motivo"] = motivo
 
-        activo, user_info = self.repo.block_user(target_id, accion, data.get("motivo"))
+        activo, user_info = self.repo.block_user(target_id, accion, data.get("motivo"), ip=data.get("ip"))
 
         # Invalidate sessions of the affected user (only when suspending)
         if activo == 0:
@@ -242,16 +242,8 @@ class AdminService:
         try:
             rows = self.repo.get_chatbot_historial_rows()
             stats = self.repo.get_chatbot_historial_stats()
-        except Exception as e:
-            estr = str(e)
-            if "1146" in estr or "doesn't exist" in estr:
-                return {
-                    "success": False,
-                    "message": "La vista vistahistorialchatbot no existe en la BD. "
-                               "Corre las migraciones: python manage.py migrate",
-                    "pacientes": [],
-                    "stats": {"total": 0, "alto": 0, "medio": 0, "bajo": 0},
-                }, 200
+        except Exception:
+            logger.exception("Error al cargar el historial del chatbot")
             return {"success": False, "message": "Error al cargar historial del chatbot"}, 500
 
         pacientes_map = {}
