@@ -57,12 +57,17 @@ if [ "$DJANGO_SETTINGS_MODULE" = "config.settings.dev" ]; then
     python manage.py shell -c "
 from apps.authentication.models import Register
 from apps.authentication.security import SecurityHelper
-if not Register.objects.filter(email='admin@psyai.com').exists():
+u = Register.objects.filter(email='admin@psyai.com').first()
+if u is None:
     u = Register(email='admin@psyai.com', nombre='Admin', rol='admin')
     u.contrasena = SecurityHelper.hash_password('Admin123')
-    u.set_unusable_password()
     u.save()
     print('    Superuser created: admin@psyai.com / Admin123')
+elif not u.has_usable_password():
+    # Versiones anteriores de este script le borraban la contraseña al crearlo
+    u.contrasena = SecurityHelper.hash_password('Admin123')
+    u.save(update_fields=['password'])
+    print('    Superuser password restored: admin@psyai.com / Admin123')
 else:
     print('    Superuser already exists.')
 " 2>/dev/null || true
