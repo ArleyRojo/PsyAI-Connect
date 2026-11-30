@@ -309,14 +309,14 @@ window.confirmarCitaPaciente = async function(idCita) {
     });
     const data = await response.json();
     if (!response.ok || !data.success) {
-      PsyAIAlerts.error('No se pudo confirmar', data.message || 'Inténtalo nuevamente.');
+      PsyAIAlerts.error(data.message || 'Inténtalo nuevamente.', 'No se pudo confirmar');
       return;
     }
-    PsyAIAlerts.success('Cita confirmada', 'Tu profesional recibirá la confirmación.');
+    PsyAIAlerts.success('Tu profesional recibirá la confirmación.', 'Cita confirmada');
     cargarCitasPaciente();
   } catch (error) {
     console.error(error);
-    PsyAIAlerts.error('Error', 'No fue posible conectar con el servidor.');
+    PsyAIAlerts.error('No fue posible conectar con el servidor.', 'Error');
   }
 };
 
@@ -505,13 +505,13 @@ function inicializarModalCancelar() {
       window.modalCancelar.hide();
       window.citaAcancelar = null;
       if (data.success) {
-        PsyAIAlerts.success('Cita Cancelada', 'Tu cita ha sido cancelada exitosamente.');
+        PsyAIAlerts.success('Tu cita ha sido cancelada exitosamente.', 'Cita Cancelada');
         cargarCitasPaciente();
       } else {
-        PsyAIAlerts.error('Error', data.message || 'No se pudo cancelar.');
+        PsyAIAlerts.error(data.message || 'No se pudo cancelar.', 'Error');
       }
     } catch(e) {
-      PsyAIAlerts.error('Error', 'Error de conexión.');
+      PsyAIAlerts.error('Error de conexión.', 'Error');
     } finally {
       btn.innerHTML = textOriginal;
       btn.disabled = false;
@@ -552,7 +552,7 @@ function validarFormularioCita() {
   const hora     = document.getElementById("time").value.trim();
   const motivo   = document.getElementById("motivo").value.trim();
   if (!tipoCita || !fecha || !hora || !motivo) {
-    PsyAIAlerts.error('Error', 'Llena todos los campos antes de continuar.');
+    PsyAIAlerts.error('Llena todos los campos antes de continuar.', 'Error');
     return false;
   }
   return true;
@@ -588,18 +588,18 @@ document.getElementById("btnSolicitarCita").addEventListener("click", async () =
     const dataCita = await resCita.json();
 
     if (!dataCita.success) {
-      PsyAIAlerts.error('Error', dataCita.message || 'No se pudo agendar la cita.');
+      PsyAIAlerts.error(dataCita.message || 'No se pudo agendar la cita.', 'Error');
       return;
     }
 
     const idCita = dataCita.idCita;
 
-    PsyAIAlerts.success('Solicitud enviada', 'Tu solicitud de cita ha sido enviada. Tu profesional debe confirmarla; recibirás un aviso y tu factura aparecerá en Mis Pagos.');
+    PsyAIAlerts.success('Tu solicitud de cita ha sido enviada. Tu profesional debe confirmarla; recibirás un aviso y tu factura aparecerá en Mis Pagos.', 'Solicitud enviada');
 
     cargarCitasPaciente();
 
   } catch(e) {
-    PsyAIAlerts.error('Error', 'Error al conectar con el servidor.');
+    PsyAIAlerts.error('Error al conectar con el servidor.', 'Error');
   } finally {
     btn.innerHTML = textOriginal;
     btn.disabled = false;

@@ -102,7 +102,7 @@ async function guardarEvolucion() {
         let camposFaltantes = [];
         if (!estadoEmocional) camposFaltantes.push('Estado Emocional');
         if (!nivelEnergia) camposFaltantes.push('Nivel de Energía');
-        PsyAIAlerts.warning('Campos Requeridos', `Falta: ${camposFaltantes.join(', ')}`);
+        PsyAIAlerts.warning(`Falta: ${camposFaltantes.join(', ')}`, 'Campos Requeridos');
         return;
     }
 
@@ -121,7 +121,7 @@ async function guardarEvolucion() {
 
         // Antes se mostraba "Guardado" aunque el servidor respondiera 400/403/500.
         if (!res.ok || data.success === false) {
-            PsyAIAlerts.error('Error', data.message || data.detail || 'No se pudo guardar tu evolución.');
+            PsyAIAlerts.error(data.message || data.detail || 'No se pudo guardar tu evolución.', 'Error');
             return;
         }
 
@@ -129,14 +129,14 @@ async function guardarEvolucion() {
         await cargarHistorialRemoto();
         renderizarHistorial();
 
-        PsyAIAlerts.success('Guardado', 'Tu evolución se ha registrado correctamente.');
+        PsyAIAlerts.success('Tu evolución se ha registrado correctamente.', 'Guardado');
 
         document.getElementById("estado_emocional").value = "";
         document.getElementById("nivel_energia").value = "";
         document.getElementById("notas_personales").value = "";
     } catch (err) {
         console.error(err);
-        PsyAIAlerts.error('Error', 'No se pudo conectar con el servidor.');
+        PsyAIAlerts.error('No se pudo conectar con el servidor.', 'Error');
     } finally {
         if (btnGuardar) btnGuardar.disabled = false;
     }
