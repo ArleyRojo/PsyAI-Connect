@@ -274,7 +274,7 @@ Haz clic en **Previsualizar** para abrir el documento en el navegador. Los enlac
 | Diagrama relacional | [Abrir visor PDF](https://docs.google.com/gview?url=https%3A%2F%2Fgithub.com%2FManuelRojas22%2FPsyAi-Connect%2Freleases%2Fdownload%2Fv1.0-docs%2FPsyAI-Connect_Diagrama_Relacional.pdf) | [PDF](https://github.com/ManuelRojas22/PsyAi-Connect/releases/download/v1.0-docs/PsyAI-Connect_Diagrama_Relacional.pdf) |
 | Guía de marca v1.1 | [Abrir visor PDF](https://docs.google.com/gview?url=https%3A%2F%2Fgithub.com%2FManuelRojas22%2FPsyAi-Connect%2Freleases%2Fdownload%2Fv1.0-docs%2FPsyAI-Connect-Guia-de-marca_V1.1.pdf) | [PDF](https://github.com/ManuelRojas22/PsyAi-Connect/releases/download/v1.0-docs/PsyAI-Connect-Guia-de-marca_V1.1.pdf) |
 | Mapa de navegación | [Abrir visor PDF](https://docs.google.com/gview?url=https%3A%2F%2Fgithub.com%2FManuelRojas22%2FPsyAi-Connect%2Freleases%2Fdownload%2Fv1.0-docs%2FPsyAI-Connect-Mapa-de-navegacion_actualizado_2026-11.pdf) | [PDF](https://github.com/ManuelRojas22/PsyAi-Connect/releases/download/v1.0-docs/PsyAI-Connect-Mapa-de-navegacion_actualizado_2026-11.pdf) |
-| Plan de negocio | [Abrir vista previa](https://github.com/ArleyRojo/PsyAI-Connect/blob/HEAD/docs/Plan_de_Negocio_PsyAI_Connect_.pdf) | [PDF](https://github.com/ArleyRojo/PsyAI-Connect/releases/download/docs/Plan_de_Negocio_PsyAI_Connect_.pdf) |
+| Plan de negocio | [Abrir visor PDF](https://docs.google.com/gview?url=https%3A%2F%2Fgithub.com%2FArleyRojo%2FPsyAI-Connect%2Freleases%2Fdownload%2Fdocs%2FPlan_de_Negocio_PsyAI_Connect_.pdf) | [PDF](https://github.com/ArleyRojo/PsyAI-Connect/releases/download/docs/Plan_de_Negocio_PsyAI_Connect_.pdf) |
 
 </details>
 
