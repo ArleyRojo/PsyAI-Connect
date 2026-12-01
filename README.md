@@ -12,17 +12,19 @@
     <img src="https://img.shields.io/badge/Tests-pytest-brightgreen" alt="Pruebas con pytest">
   </p>
   <p>
-    <a href="#qué-es">Qué es</a> ·
+    <a href="#que-es">Qué es</a> ·
     <a href="#capturas">Capturas</a> ·
     <a href="#funcionalidades">Funcionalidades</a> ·
-    <a href="#inicio-rápido">Inicio rápido</a> ·
-    <a href="#configuración">Configuración</a> ·
+    <a href="#inicio-rapido">Inicio rápido</a> ·
+    <a href="#configuracion">Configuración</a> ·
     <a href="#pruebas">Pruebas</a> ·
-    <a href="#documentación">Documentación</a>
+    <a href="#documentacion">Documentación</a>
   </p>
 </div>
 
 ---
+
+<a id="que-es"></a>
 
 ## 💡 Qué es
 
@@ -33,6 +35,8 @@ PsyAI Connect digitaliza la operación de un consultorio o red de psicólogos. R
 | **Paciente** | Agendar citas, registrar su evolución, consultar documentos autorizados, conversar con su profesional y con el chatbot de apoyo. |
 | **Profesional** | Gestionar disponibilidad y citas, atender pacientes asignados, llevar diagnósticos e historia clínica, compartir documentos, crear reportes y facturar. |
 | **Administración** | Gestionar usuarios y roles, verificar profesionales, revisar logs y métricas en vivo, y configurar el chatbot. |
+
+<a id="capturas"></a>
 
 ## 🖼️ Capturas
 
@@ -55,6 +59,8 @@ PsyAI Connect digitaliza la operación de un consultorio o red de psicólogos. R
 </table>
 
 <sub>Capturas del tema oscuro con datos de demostración ficticios. La interfaz también tiene tema claro.</sub>
+
+<a id="funcionalidades"></a>
 
 ## ✨ Funcionalidades
 
@@ -127,6 +133,8 @@ Los permisos reutilizables están en `apps/core/permissions.py`. Los endpoints v
 | `admin_panel` | Usuarios, roles, logs, métricas y telemetría. |
 | `core` | Permisos, middlewares, notificaciones y utilidades comunes. |
 
+<a id="inicio-rapido"></a>
+
 ## 🚀 Inicio rápido
 
 ### 📋 Requisitos
@@ -188,6 +196,8 @@ En desarrollo, si no defines SMTP, los correos se imprimen en la consola.
 3. Verifica al profesional y define su disponibilidad.
 4. Entra como paciente y agenda una cita.
 
+<a id="configuracion"></a>
+
 ## ⚙️ Configuración
 
 Toda la configuración se hace con variables de entorno en `.env`. Las más importantes:
@@ -215,6 +225,8 @@ docker compose -f install/docker-compose.yml -f install/docker-compose.prod.yml 
 
 La configuración de producción usa Waitress, exige `SECRET_KEY`, redirige a HTTPS, activa HSTS y marca las cookies como seguras. Consulta [docs/deployment.md](docs/deployment.md) para el checklist completo.
 
+<a id="pruebas"></a>
+
 ## 🧪 Pruebas
 
 ```bash
@@ -233,6 +245,8 @@ docker compose -f install/docker-compose.yml exec app python -m pytest apps/ -q
 ```
 
 Las pruebas usan PostgreSQL. Los tests marcados como `integration` requieren que la base de datos esté disponible; para omitirlos usa `pytest -m "not integration"`.
+
+<a id="documentacion"></a>
 
 ## 📚 Documentación
 
