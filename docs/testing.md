@@ -4,13 +4,13 @@ Configuración y ejecución de la suite automatizada de PsyAI Connect.
 
 ## Configuración
 
-`pytest.ini` define `DJANGO_SETTINGS_MODULE = config.settings.test`, descubre `tests.py` y `test_*.py`, registra el marcador `integration` y usa `--tb=short -q`. No configura `filterwarnings`.
+`pytest.ini` define `DJANGO_SETTINGS_MODULE = config.settings.test`, descubre `tests.py` y `test_*.py`, registra el marcador `integration` y usa `--tb=short -q`.
 
 `config/settings/test.py` hereda de `config.settings.dev` y sustituye la conexión por PostgreSQL (por defecto `psyai_connect_test`, localhost:5432). Desactiva las clases y tasas de throttling de DRF y pone `RATELIMIT_ENABLE = False`. No usa SQLite ni un hasher MD5.
 
 ## Organización observada
 
-Los archivos de prueba se descubren desde el disco con `find apps tests -name 'test_*.py'`. El árbol relevante es:
+Las pruebas están junto a las aplicaciones en `apps/*/tests/` y también en `tests/` en la raíz del proyecto. Entre ellas hay pruebas de repositorios, servicios, vistas y flujos integrales:
 
 ```text
 apps/
@@ -30,7 +30,7 @@ apps/
 tests/
 ```
 
-La suite comprende aproximadamente **835 pruebas en 50 archivos**; el conteo puede variar al cambiar el repositorio.
+El número de pruebas cambia con el código; ejecuta `pytest --collect-only -q` para ver cuántas detecta la versión actual.
 
 ## Ejecución local
 
@@ -52,7 +52,7 @@ El workflow `.github/workflows/ci.yml` se llama **PR checks**. Usa Python 3.13 y
 
 ## Convenciones
 
-Los tests viven junto a cada app bajo `tests/`; pytest-django prepara Django y la base configurada. El marcador `integration` identifica pruebas que requieren servicios o una base de datos de integración.
+Las pruebas de cada aplicación viven bajo su carpeta `tests/`; pytest-django prepara Django y usa la base configurada en `config/settings/test.py`. El marcador `integration` identifica las pruebas que el proyecto separa como integrales.
 
 ## Ver también
 

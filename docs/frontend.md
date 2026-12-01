@@ -302,17 +302,17 @@ Los portales de paciente y profesional comparten `alerts.js`, `logout.js` y `nom
 
 ---
 
-## 9. Puntos a vigilar
+## 9. Comportamiento actual
 
 | Tema | Detalle |
 |---|---|
-| SweetAlert2 por CDN | Es la única librería de UI que no es local; depende de internet y de que la política CSP permita `cdn.jsdelivr.net` |
-| Doble manejo de CSRF | `csrf.js` parchea `fetch` y `api-connection.js` gestiona su propio token; conviene unificarlos |
-| Archivos sin referencias | `base/landing.js` no se carga en ninguna plantilla: la landing usa `base/index.js` |
-| Dos `aside.js` por rol | Cada portal tiene el suyo, y el de admin vive en `core/shared/`; hay lógica repetida |
-| Estilos en línea | `connection-status.js` aplica sus estilos con JavaScript en vez de usar clases |
-| Lógica dentro de plantillas | Las páginas de facturas (paciente, profesional y admin) y el formulario del boletín de la landing llevan su JavaScript dentro de la plantilla; conviene moverlo a `static/js/modules/` |
-| Chat con sondeo | `direct-chat.js` consulta periódicamente; con muchos usuarios conviene pasar a SSE |
+| Recursos externos | SweetAlert2 se carga desde jsDelivr en el parcial compartido; algunas páginas también cargan Tabler Icons desde jsDelivr. Bootstrap y los archivos JS/CSS de Tabler Icons también están disponibles localmente en `static/vendor/`. |
+| CSRF | `csrf.js` añade el token a `fetch`; `api-connection.js` también obtiene y adjunta CSRF en su cliente `PsyAIConnection`. |
+| Landing | `templates/base/index.html` carga `base/index.js`; `base/landing.js` contiene efectos de tema, contadores y parallax. |
+| Menús laterales | `core/shared/aside.js` provee la lógica compartida; los módulos `patient/aside.js` y `professional/aside.js` agregan navegación específica de cada portal. |
+| Estado de conexión | `connection-status.js` crea el indicador y aplica parte de su presentación desde JavaScript. |
+| Scripts de páginas | Algunas páginas incluyen código JavaScript directamente en la plantilla además de cargar módulos externos. |
+| Chat directo | `modules/shared/direct-chat.js` actualiza los mensajes mediante sondeo periódico. |
 
 ---
 

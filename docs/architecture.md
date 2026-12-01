@@ -33,25 +33,20 @@ El cobro de las citas es **manual** (link de cobro configurado por variables de 
 
 ## 3. Capas
 
-El diseño objetivo es **Views → Services → Repositories → PostgreSQL 16**:
+El código suele organizar las operaciones como **URL → vista → servicio → repositorio/modelo → base de datos**. Esta separación es una convención del proyecto, no una regla técnica que impida el acceso directo al ORM:
 
 | Capa | Responsabilidad | Ubicación |
 |---|---|---|
 | Views | HTTP: permisos por rol, parseo de la petición, respuesta JSON o plantilla | `apps/<app>/views.py` |
 | Services | Reglas de negocio, validaciones, transacciones, notificaciones | `apps/<app>/services.py` |
-| Repositories | Único acceso a la base de datos (ORM y SQL) | `apps/<app>/repositories.py` |
-| Models | Definición de tablas | `apps/<app>/models.py` |
+| Repositories | Consultas y escrituras agrupadas cuando el módulo las usa | `apps/<app>/repositories.py` |
+| Models | Estructura de los datos y relaciones que Django persiste | `apps/<app>/models.py` |
 
 ### Estado real de las capas
 
-La separación se cumple en la mayor parte del código, pero hay excepciones que conviene corregir:
+La separación no es estricta en todas las aplicaciones. Existen vistas con consultas ORM directas y vistas que llaman repositorios sin pasar por un servicio. Por eso, `repositories.py` no es el único lugar del proyecto que puede leer o modificar la base de datos. Las cifras dependen de la versión del código y no se enumeran aquí.
 
-| Hallazgo | Dónde |
-|---|---|
-| Vistas con llamadas directas al ORM (coincidencias de `.objects.` / `.filter(` en `views.py`) | `professionals` (5), `chatbot` (4), `core` (3), `authentication` (3), `admin_panel` (2), `scheduling`, `patients`, `billing` (1 c/u); `documents` (0) |
-| Vistas que importan repositorios directamente, saltándose el servicio | `admin_panel`, `billing`, `professionals` |
-| Servicios que reciben `request` | `authentication` (`register_user`, `recover_password` y el envío de verificación), `core.log_client_error` |
-| Un servicio usando el repositorio de otra app | `scheduling` usa `InvoiceRepository` de `billing` al confirmar una cita |
+En general, las vistas gestionan HTTP, los servicios coordinan reglas de negocio y los repositorios reúnen operaciones de persistencia. Los modelos también se consultan directamente desde algunas vistas o servicios.
 
 ## 4. Módulos
 
@@ -67,8 +62,7 @@ La separación se cumple en la mayor parte del código, pero hay excepciones que
 | `admin_panel` | Panel de administración, estadísticas y logs en tiempo real | `AuditoriaAccesos`, `Logs` |
 | `core` | Permisos, middleware, WhatsApp, webhooks, utilidades compartidas | `NewsletterSubscriber` |
 
-Comandos de gestión (`manage.py`): `enviar_recordatorios`, `enviar_notificaciones_programadas`, `probar_whatsapp`, `send_daily_tips`, `limpiar_facturas`, `listar_menores`, `generar_hash`,
-ormalizar_roles`.
+Comandos de gestión en `apps/*/management/commands/`: `copia_seguridad`, `enviar_recordatorios_cobro`, `limpiar_facturas`, `generar_hash`, `listar_menores`, `normalizar_roles`, `programador`, `probar_whatsapp`, `send_daily_tips`, `enviar_notificaciones_programadas` y `enviar_recordatorios`.
 
 ## 5. Cadena de middleware
 
@@ -81,14 +75,15 @@ Orden en `config/settings/base.py`:
 5. `CommonMiddleware`
 6. `CsrfViewMiddleware`
 7. `AuthenticationMiddleware`
-8. `AccountStatusMiddleware` — bloquea cuentas inactivas o inexistentes
-9. `MessageMiddleware`
-10. `XFrameOptionsMiddleware`
-11. allauth `AccountMiddleware`
-12. `SecurityHeadersMiddleware` — CSP,
-osniff`, `Referrer-Policy`
-13. `TelemetryMiddleware` — métricas de peticiones y latencia para el panel admin
-14. `AuditActivityMiddleware` — auditoría de acciones
+8. `AccountStatusMiddleware` — comprueba el estado de cuentas con sesión.
+9. `InactividadMiddleware` — expira sesiones según la configuración del rol.
+10. `MantenimientoMiddleware` — aplica el modo mantenimiento a páginas y APIs.
+11. `MessageMiddleware`.
+12. `XFrameOptionsMiddleware`.
+13. allauth `AccountMiddleware`.
+14. `SecurityHeadersMiddleware` — cabeceras de seguridad y CSP.
+15. `TelemetryMiddleware` — métricas de peticiones y latencia.
+16. `AuditActivityMiddleware` — auditoría de acciones seleccionadas.
 
 ## 6. Autenticación y autorización
 
@@ -179,7 +174,7 @@ flowchart LR
 - Salud: `/health/` y `/healthz/`.
 - Detalles en `deployment.md`.
 
-## 10. Puntos a vigilar
+## 10. Detalles de implementación
 
 | Tema | Detalle |
 |---|---|
@@ -187,14 +182,12 @@ flowchart LR
 | Concurrencia | Waitress con 32 hilos |
 | Cuentas SHA-256 antiguas | Siguen aceptadas; no se migran automáticamente |
 | CSP | Permite `'unsafe-inline'` y hay manejadores `onclick` en plantillas |
-| 2FA | `pyotp` y `qrcode` están declarados en `requirements.txt` |
+| 2FA | El módulo de autenticación implementa configuración, confirmación y verificación TOTP; usa `pyotp` y `qrcode` |
 | Superusuario de prueba | `admin@psyai.com` se crea solo con `config.settings.dev` |
-| Rutas heredadas | Las rutas `*_legacy` están registradas en `chatbot/urls.py` y `patients/urls.py` |
-| `chatbot/services.py` | Archivo muy grande (~73 KB); candidato a dividirse en módulos |
+| Persistencia | Hay acceso ORM en repositorios y también en algunas vistas/servicios; la capa repository no es exclusiva |
+
 ### Servicios de ejecución y niveles de riesgo
 
 En Compose, `scheduler` ejecuta `python manage.py programador` para tareas periódicas de recordatorios y respaldos. Waitress sirve Django con 32 hilos. El entorno de pruebas usa PostgreSQL y el superusuario de demostración pertenece solo a settings de desarrollo.
 
 Los niveles que devuelve el chat son **Alto / Medio / Bajo / Sin riesgo**. El prediagnóstico usa los valores `bajo | moderado | alto | critico`; son escalas distintas.
-
-Las rutas heredadas marcadas `*_legacy` están registradas tanto en `apps/chatbot/urls.py` como en `apps/patients/urls.py`.

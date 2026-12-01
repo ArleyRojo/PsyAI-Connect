@@ -9,14 +9,14 @@
 
 | Documento | Descripción |
 |-----------|-------------|
-| [`api.md`](api.md) | **Referencia completa de endpoints REST** (`/api/...`) por app: autenticación, agenda, facturación, pacientes, profesionales, documentos, chatbot, admin. Incluye método HTTP, autenticación requerida y roles permitidos. |
-| [`security.md`](security.md) | **Estado de seguridad del sistema**: capas preexistentes (autenticación, rate limiting, RBAC, validación de archivos, throttling, CORS, HSTS) y las 6 capas agregadas en la iteración de hardening (CSRF real, rotación de sesión, enlace de recuperación HTTPS, verificación de email, CSP, 2FA/TOTP). |
+| [`api.md`](api.md) | Rutas REST agrupadas por módulo, con métodos, acceso y formatos de datos descritos a partir de las URL y vistas actuales. |
+| [`security.md`](security.md) | Controles de sesión, permisos, contraseñas, CSRF, archivos, cabeceras y protecciones configuradas en el código. |
 | [`data-models.md`](data-models.md) | **Modelo de datos del proyecto**: modelos principales por app (`Register`, `PerfilPaciente`, `PerfilProfesional`, `Citas`, `Facturas`, `Documentos`, `ConversacionesChatbot`, etc.), campos clave, relaciones (FK, M2M) y diagrama entidad-relación en Mermaid. |
-| [`roles-and-permissions.md`](roles-and-permissions.md) | **Roles y permisos**: tres roles (`paciente`, `profesional`, `admin`), qué pantallas ve cada uno (`templates/patient/`, `templates/professional/`, `templates/admin/`), clases de permiso DRF (`IsAuthenticatedDRF`, `IsPaciente`, `IsProfesional`, `IsAdmin`, etc.), tabla rol × funcionalidad. |
+| [`roles-and-permissions.md`](roles-and-permissions.md) | Roles de la aplicación, permisos reutilizables y acceso a funciones y endpoints por rol. |
 | [`frontend.md`](frontend.md) | **Organización del frontend**: estructura de `static/js/` (`core/shared/`, `modules/<rol>/`, `base/`), carga de scripts en templates (`templates/base/partials/scripts.html`), sistema de notificaciones `PsyAIAlerts`, tema claro/oscuro (`theme.js`, variables CSS en `theme.css`), convenciones de nombres. |
 | [`chatbot-ai.md`](chatbot-ai.md) | **Chatbot con Google Gemini**: flujo `enviarMensaje` → `/api/chatbot/enviar` → `services.py`, rotación de API keys, detección de riesgo emocional (alto/medio/bajo) en `services.py`, plantilla de alerta `alerta_riesgo.html`. Aclara que es triaje/apoyo, no sustituto de atención profesional. |
 | [`deployment.md`](deployment.md) | **Despliegue con Docker**: `Dockerfile` multi-stage, `docker-compose.yml` (dev) vs `docker-compose.prod.yml` (prod), `entrypoint.sh`, variables de entorno (`.env`, `config/settings/base.py` y `prod.py`), diferencias clave `dev.py` vs `prod.py`. |
-| [`testing.md`](testing.md) | **Testing**: organización (`pytest.ini`, `conftest.py` raíz, `apps/*/tests/` con `test_repositories.py`, `test_services.py`, `test_views.py`), ejecución (`pytest`, cobertura con `pytest-cov`), convención de capas (repository/service/view) y tests de integración. |
+| [`testing.md`](testing.md) | Configuración de pytest, base de datos de pruebas y ubicación de las pruebas automatizadas. |
 | [`integrations.md`](integrations.md) | **Integraciones externas**: Gemini IA, Twilio WhatsApp, Google OAuth (allauth), correo SMTP, pagos manuales con evidencia y boletín informativo. |
 
 ---
@@ -40,4 +40,4 @@
 
 ---
 
-> **Nota:** El archivo `README.md` en la **raíz del repositorio** es la única documentación que queda en la raíz. Cualquier otro `.md` (incluyendo `api.md` y `security.md`) vive en `docs/`.
+El README de la raíz ofrece una presentación e instrucciones rápidas; los documentos de esta carpeta describen áreas técnicas específicas.

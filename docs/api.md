@@ -424,8 +424,7 @@ Todas exigen sesión con rol `admin`, salvo donde se indica.
 ## 11. Notas de seguridad de la API
 
 - Los endpoints de **citas disponibles** (`/api/citas/disponibles` y `/api/citas/fechas-disponibles`) no exigen autenticación.
-- Varias rutas de utilidades (`/api/config/pago/`, `/api/newsletter/subscribe`, `/api/client-errors`, `/api/theme`, `/api/whatsapp/webhook/`) no declaran clases de permisos DRF; conviene confirmar que cada una valida lo necesario por su cuenta.
-- No hay documentación OpenAPI generada automáticamente. Una opción es añadir `drf-spectacular` para exponerla en `/api/docs/`.
+Las rutas de utilidades pueden usar vistas Django tradicionales y no necesariamente declaran `permission_classes` de DRF. El control de acceso, cuando aplica, se realiza en la vista, sus decoradores o los middleware correspondientes.
 ## Rutas adicionales confirmadas en las vistas
 
 | Método | Ruta | Acceso | Descripción |

@@ -9,7 +9,7 @@
     <a href="https://django-rest-framework.org"><img src="https://img.shields.io/badge/DRF-3.15%2B-ff1709?logo=django&logoColor=white" alt="Django REST Framework 3.15+"></a>
     <img src="https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white" alt="PostgreSQL 16">
     <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker ready">
-    <img src="https://img.shields.io/badge/Tests-835%2B-brightgreen" alt="700+ tests">
+    <img src="https://img.shields.io/badge/Tests-pytest-brightgreen" alt="Pruebas con pytest">
   </p>
   <p>
     <a href="#qué-es">Qué es</a> ·
@@ -96,7 +96,7 @@ PsyAI Connect digitaliza la operación de un consultorio o red de psicólogos. R
 | Seguridad | Sesiones, CSRF, permisos por rol, Argon2id, django-ratelimit |
 | Despliegue y pruebas | Docker Compose, Waitress, pytest, pytest-django, pytest-cov |
 
-Cada módulo sigue el mismo patrón de cuatro capas:
+El backend suele organizarse con este recorrido:
 
 ```text
 URL → Vista → Servicio → Repositorio → PostgreSQL
@@ -104,10 +104,12 @@ URL → Vista → Servicio → Repositorio → PostgreSQL
 
 | Capa | Archivo | Responsabilidad |
 |---|---|---|
-| Vista | `views.py` | Recibe la petición, valida el rol y responde. |
-| Servicio | `services.py` | **Reglas de negocio.** Es donde está la lógica. |
-| Repositorio | `repositories.py` | Único punto de acceso a la base de datos. |
-| Modelo | `models.py` | Tablas y restricciones. |
+| Vista | `views.py` | Recibe la petición, aplica controles de acceso y prepara la respuesta. |
+| Servicio | `services.py` | Coordina reglas de negocio cuando el módulo utiliza servicios. |
+| Repositorio | `repositories.py` | Agrupa consultas y escrituras de persistencia donde el módulo usa esta capa. |
+| Modelo | `models.py` | Define estructuras de datos y relaciones que Django persiste. |
+
+La separación por capas es una convención: algunas vistas y servicios también consultan modelos directamente.
 
 Los permisos reutilizables están en `apps/core/permissions.py`. Los endpoints viven bajo `/api/`.
 
