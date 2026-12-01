@@ -317,8 +317,25 @@ class TestRecoverPassword:
         settings.DEBUG = False
         mock_auth_repo.active_user_exists_by_email.return_value = True
         payload, status = auth_service.recover_password("user@test.com")
-        assert status == 200
         assert "recovery_link" not in payload
+
+    @patch("apps.authentication.services.MailService.send_recovery_email", return_value=False)
+    def test_production_mail_failure_is_reported(self, mock_mail, auth_service, mock_auth_repo, settings):
+        """Si el correo no sale en producción, no se le dice al usuario que fue enviado."""
+        settings.DEBUG = False
+        mock_auth_repo.active_user_exists_by_email.return_value = True
+        payload, status = auth_service.recover_password("user@test.com")
+        assert status == 503
+        assert payload["success"] is False
+        assert "enviado" not in payload["message"].lower()
+
+    @patch("apps.authentication.services.MailService.send_recovery_email", return_value=False)
+    def test_development_mail_failure_returns_link(self, mock_mail, auth_service, mock_auth_repo, settings):
+        settings.DEBUG = True
+        mock_auth_repo.active_user_exists_by_email.return_value = True
+        payload, status = auth_service.recover_password("user@test.com")
+        assert status == 200
+        assert "recovery_link" in payload
 
 
 # ── AuthService.reset_password tests ─────────────────────────────────────────

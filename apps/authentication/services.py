@@ -460,6 +460,17 @@ class AuthService:
                 404,
             )
 
+        # En producción no se puede decir "enviado" si el correo falló: el usuario esperaría
+        # un correo que nunca llega. En desarrollo se devuelve el enlace para probar.
+        if not email_sent and not settings.DEBUG:
+            return (
+                {
+                    "success": False,
+                    "message": "No pudimos enviar el correo de recuperación. Intenta de nuevo en unos minutos.",
+                },
+                503,
+            )
+
         payload = {"success": True, "message": "Fue enviado al correo."}
         if recovery_link and not email_sent and settings.DEBUG:
             payload["recovery_link"] = recovery_link

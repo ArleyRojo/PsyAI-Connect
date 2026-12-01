@@ -12,6 +12,6 @@ CORS_ALLOW_ALL_ORIGINS = True
 CSRF_COOKIE_HTTPONLY = False
 
 # Console email backend for development (prints emails to terminal)
-if not EMAIL_HOST_USER:
+if not EMAIL_HOST_USER and not BREVO_API_KEY:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 

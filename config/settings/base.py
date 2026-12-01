@@ -253,6 +253,12 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "PsyAI C
 if DEBUG and not EMAIL_HOST_USER:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
+# Correo por la API HTTP de Brevo. Render (plan gratis) bloquea los puertos SMTP;
+# con esta clave los correos salen por HTTPS. Sin la clave se sigue usando SMTP.
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+if BREVO_API_KEY:
+    EMAIL_BACKEND = "apps.core.email_backends.BrevoEmailBackend"
+
 # Logging por consola estilo Django (validado para dev, prod y test)
 LOGGING = {
     "version": 1,
